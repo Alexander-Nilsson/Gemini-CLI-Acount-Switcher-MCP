@@ -1,13 +1,20 @@
 use std::path::PathBuf;
 use anyhow::Context;
+use std::env;
 
 pub fn get_gemini_dir() -> anyhow::Result<PathBuf> {
+    if let Ok(override_path) = env::var("GEMINI_HOME_OVERRIDE") {
+        return Ok(PathBuf::from(override_path).join(".gemini"));
+    }
     dirs::home_dir()
         .map(|p| p.join(".gemini"))
         .context("Could not find home directory")
 }
 
 pub fn get_accounts_dir() -> anyhow::Result<PathBuf> {
+    if let Ok(override_path) = env::var("GEMINI_HOME_OVERRIDE") {
+        return Ok(PathBuf::from(override_path).join(".gemini-accounts"));
+    }
     dirs::home_dir()
         .map(|p| p.join(".gemini-accounts"))
         .context("Could not find home directory")
